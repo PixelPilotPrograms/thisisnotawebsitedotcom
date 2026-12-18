@@ -1,0 +1,16 @@
+<div class="flex flex-col gap-y-8 text-white max-w-lg" data-controller="content" data-selectable>
+  <img src="https://files.thisisnotawebsitedotcom.com/INCONVENIENCING/stick.png" width="300" height="652" class="animate-fade-fast" />
+
+  <p class="md:text-4xl text-2xl font-kidwriting print:hidden px-4 text-center">LICK IT?</p>
+
+  <div class="flex gap-x-2">
+    <button data-fancybox-close class="content-button" data-content-video-param="wipsmiledip" data-action="click->content#playVideo">YES</button>
+    <button data-fancybox-close class="content-button" data-content-text-param="RUMBLE MCSKIRMISH SAYS:<br/>WINNERS DONT USE<br/>SMILE DIP!" data-action="click->content#showText">NO</button>
+  </div>
+
+  <button data-fancybox-close class="content-button"><small>X</small> CLOSE</button>
+</div>
+
+<video id="wipsmiledip" class="hidden" muted playsinline disablePictureInPicture>
+  <source src="https://files.thisisnotawebsitedotcom.com/INCONVENIENCING/SMILEDIPPED.mp4" type="video/mp4" />
+</video>

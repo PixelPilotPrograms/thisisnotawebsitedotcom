@@ -1,0 +1,14 @@
+<div class="flex flex-col gap-y-8 text-white max-w-lg" data-controller="content" data-sfx="winerror" data-selectable>
+  <div class="hidden" data-sfx="winerror" data-revealaudio="true"></div>
+  <link rel="preload" href="https://files.thisisnotawebsitedotcom.com/FORBIDDEN/f2.png" as="image">
+  <link rel="preload" href="https://files.thisisnotawebsitedotcom.com/FORBIDDEN/f3.png" as="image">
+  <img src="https://files.thisisnotawebsitedotcom.com/FORBIDDEN/f1.png" width="800" height="600" class="cursor-zoom-in" data-content-open-param="wipforbidden2" data-sfx="winerror" data-action="click->content#openBox" />
+  <img id="wipforbidden2" src="https://files.thisisnotawebsitedotcom.com/FORBIDDEN/f2.png" width="800" height="600" class="hidden cursor-zoom-in" data-content-open-param="wipforbidden3" data-sfx="winerror" data-audio="wipforbiddenaudio" data-action="click->content#openBox click->content#playAudio" />
+  <img id="wipforbidden3" src="https://files.thisisnotawebsitedotcom.com/FORBIDDEN/f3.png" width="800" height="600" class="hidden cursor-pointer" data-audio="wipforbiddenaudio" data-action="click->content#playAudio" />
+
+  <audio id="wipforbiddenaudio" class="hidden audio" data-audiolog="true" data-action="ended->content#audioEnded pause->content#audioPaused">
+    <source src="https://files.thisisnotawebsitedotcom.com/FORBIDDEN/forbidden.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button data-fancybox-close class="content-button"><small>X</small> CLOSE</button>
+</div>

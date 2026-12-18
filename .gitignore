@@ -1,0 +1,8 @@
+# Full raw response archive, created only when running:
+#   python3 tools/decrypt.py --archive archive
+/archive/
+
+# Local tooling
+__pycache__/
+*.pyc
+.DS_Store

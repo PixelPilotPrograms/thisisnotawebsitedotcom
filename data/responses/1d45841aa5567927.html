@@ -1,0 +1,14 @@
+<div class="flex flex-col gap-y-8 text-white max-w-lg" data-controller="content" data-selectable data-imageshown="0">
+  <img id="wipintro1" src="https://files.thisisnotawebsitedotcom.com/bo4YMGKK75O7zRRn/giffany.gif" data-video="wipfootbot" class="hidden animate-fade-fast" />
+
+  <div id="wipfootbot2" class="flex flex-col items-center gap-y-8 text-white max-w-lg" data-controller="content" data-selectable>
+    <img src="https://files.thisisnotawebsitedotcom.com/footbot.gif" class="cursor-zoom-in animate-fade-fast" width="480" height="361" data-content-external-param="https://files.thisisnotawebsitedotcom.com/footbot.stl" data-action="click->content#openExternalContent" />
+    <p class="md:text-4xl text-2xl font-kidwriting print:hidden px-4 text-center">DOWNLOAD and 3D PRINT your own FOOTBOT! So many "USES"<br/><small>(Uses not included)</small></p>
+    <button class="content-button" data-content-external-param="https://files.thisisnotawebsitedotcom.com/footbot.stl" data-action="click->content#openExternalContent">DOWNLOAD</button>
+  </div>
+  <button data-fancybox-close class="content-button"><small>X</small> CLOSE</button>
+</div>
+
+<video id="wipfootbot" class="hidden" muted playsinline disablePictureInPicture data-contentatend="wipfootbot3" data-endsat="7000">
+  <source src="https://files.thisisnotawebsitedotcom.com/footbot2.mp4" type="video/mp4" />
+</video>

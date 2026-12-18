@@ -1,0 +1,10 @@
+<div class="flex flex-col gap-y-8 text-white" data-controller="content" data-selectable>
+  <div class="vhs group relative flex items-center justify-center">
+    <img src="https://files.thisisnotawebsitedotcom.com/STUNKLE/vhs-stunkle.png" class="cursor-zoom-in animate-fade-fast" width="1200" height="802" data-action="click->content#playVHS" />
+    <video class="absolute opacity-0 m-auto pointer-events-none no-autoplay" style="width: 90%" playsinline disablePictureInPicture controls preload="auto">
+      <source src="https://files.thisisnotawebsitedotcom.com/STUNKLE/STUNKLE.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <button data-fancybox-close class="content-button"><small>X</small> CLOSE</button>
+</div>

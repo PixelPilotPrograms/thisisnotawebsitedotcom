@@ -1,0 +1,14 @@
+<div class="flex flex-col gap-y-8 text-white max-w-lg" data-controller="content" data-selectable>
+  <p class="md:text-4xl text-2xl font-kidwriting print:hidden px-4 text-center">GAZE INTO THE ABYSS?<br/>WARNING: IT GAZES BACK</p>
+
+  <div class="flex gap-x-2">
+    <button data-fancybox-close class="content-button" data-content-video-param="wipthepit" data-action="click->content#playVideo">YES</button>
+    <button data-fancybox-close class="content-button">NO</button>
+  </div>
+
+  <button data-fancybox-close class="content-button"><small>X</small> CLOSE</button>
+</div>
+
+<video id="wipthepit" class="hidden" muted playsinline disablePictureInPicture>
+  <source src="https://files.thisisnotawebsitedotcom.com/BOTTOMLESS.mp4" type="video/mp4" />
+</video>

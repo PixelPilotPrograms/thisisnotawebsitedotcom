@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="A decrypted, offline-friendly catalog and viewer for the 636 known codes of thisisnotawebsitedotcom.com." />
+  <title>NOT A WEBSITE // DECRYPTED</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060707'/%3E%3Cpath d='M32 8 56 52H8Z' fill='none' stroke='%23ffd447' stroke-width='3'/%3E%3Ccircle cx='32' cy='37' r='5' fill='%2374f7c8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Decrypted home">
+      <svg class="eye-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 4 60 55H4Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M32 15 51 49H13Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+        <ellipse cx="32" cy="37" rx="10.5" ry="5.8" fill="#060707" stroke="currentColor" stroke-width="2"/>
+        <circle cx="32" cy="37" r="2.8" fill="currentColor"/>
+        <path d="M32 37 25.5 26.5M32 37l6-10.5" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-kicker">THIS IS NOT A WEBSITE DOT COM</span>
+        <h1>DECRYPTED<span class="brand-cursor" aria-hidden="true">▮</span></h1>
+      </span>
+    </a>
+    <div class="top-stats" id="topStats" aria-label="Catalog statistics"></div>
+    <a class="repo-btn" href="https://github.com/PixelPilotPrograms/thisisnotawebsitedotcom" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar panel" aria-label="Code browser">
+      <div class="mode-switch" role="group" aria-label="Terminal mode">
+        <button type="button" class="mode-btn is-active" data-mode="frontstage" aria-pressed="true">FRONTSTAGE</button>
+        <button type="button" class="mode-btn" data-mode="backstage" aria-pressed="false">BACKSTAGE</button>
+      </div>
+
+      <form class="terminal" id="decodeForm" autocomplete="off">
+        <label for="codeInput">ENTER CODE</label>
+        <div class="prompt-row">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <input id="codeInput" name="code" type="text" placeholder="axolotl" spellcheck="false" autocapitalize="characters" maxlength="64" aria-label="Enter a code" />
+          <button type="submit" class="go-btn">DECRYPT</button>
+        </div>
+      </form>
+
+      <div class="quick-actions">
+        <button id="randomBtn" type="button" class="chip-btn">↯ RANDOM</button>
+        <button id="clearBtn" type="button" class="chip-btn">RESET</button>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter by response type">
+        <button type="button" class="filter is-active" data-filter="all">ALL</button>
+        <button type="button" class="filter" data-filter="text">TEXT</button>
+        <button type="button" class="filter" data-filter="links">LINKS</button>
+        <button type="button" class="filter" data-filter="media">MEDIA</button>
+        <button type="button" class="filter" data-filter="html">INTERACTIVE</button>
+      </div>
+
+      <div class="list-head">
+        <span id="listCount">LOADING…</span>
+        <span id="modeHint" class="mode-hint">frontstage band</span>
+      </div>
+      <ul id="codeList" class="code-list" aria-label="Code list"></ul>
+    </aside>
+
+    <section class="stage panel" aria-label="Decrypted response">
+      <div id="detail" class="detail" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Unofficial fan archive. Not affiliated with Alex Hirsch, Disney, or the original site. Response content belongs to its original owners.</span>
+    <span>
+      Code index by <a href="https://haykam.com/notawebsite/" target="_blank" rel="noopener noreferrer">haykam's Not a Website Tracker</a>
+      · <a href="https://thisisnotawebsitedotcom.com/" target="_blank" rel="noopener noreferrer">original site ↗</a>
+      · <a href="https://github.com/PixelPilotPrograms/thisisnotawebsitedotcom" target="_blank" rel="noopener noreferrer">source ↗</a>
+    </span>
+  </footer>
+
+  <div class="crt-lines" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
