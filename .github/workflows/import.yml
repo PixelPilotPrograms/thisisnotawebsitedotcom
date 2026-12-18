@@ -1,0 +1,44 @@
+name: Import decrypted archive
+
+on:
+  push:
+    paths:
+      - .github/workflows/import.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and verify archive
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -X POST -o /tmp/tinawdc.tar.gz "https://temp.sh/ZhRmD/tinawdc.tar.gz"
+          echo "165c17d35ac072a1c9a624ac430400b7579e7e610f3d97ae1d08f9d1b762fb54  /tmp/tinawdc.tar.gz" | sha256sum -c -
+      - name: Extract archive into repository
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/extract
+          tar -xzf /tmp/tinawdc.tar.gz -C /tmp/extract
+          rsync -a --exclude='.git' --exclude='.github' /tmp/extract/ ./
+      - name: Commit archive files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Decrypt all 636 codes: add catalog, snapshots and viewer"
+          git push origin HEAD:main
+      - name: Remove this temporary workflow
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/import.yml
+          git commit -m "Remove temporary import workflow"
+          git push origin HEAD:main
